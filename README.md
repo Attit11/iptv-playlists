@@ -1,6 +1,6 @@
 # My IPTV Playlists
 
-Custom M3U playlists built from the [iptv-org](https://github.com/iptv-org/iptv) database and hosted on GitHub Pages. They are rebuilt every day.
+Custom M3U playlists built from the [iptv-org](https://github.com/iptv-org/iptv) database and hosted on GitHub Pages. They are rebuilt every day at 12:00 AM EST (05:00 UTC).
 
 | Playlist | File |
 |---|---|
