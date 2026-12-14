@@ -12,14 +12,18 @@ Paste this into any IPTV player (VLC, TiviMate, IPTV Smarters, Kodi…). Every p
 
 ## Individual playlists
 
-| Playlist | File | | File |
+| Playlist | File |
 |---|---|
-| Nepali Channels | `nepali.m3u` |
-| Hindi Channels | `hindi.m3u` |
+| Nepali | `nepali.m3u` |
+| Hindi Religious | `hindi-religious.m3u` |
 | Hindi Movies | `hindi-movies.m3u` |
-| English Channels | `english.m3u` |
-| Kids Channels | `kids.m3u` |
-| One playlist per iptv-org category (Sports, Movies, Music, News, …) | `<category>.m3u` |
+| Hindi All | `hindi.m3u` |
+| English | `english.m3u` |
+| English Movies | `english-movies.m3u` |
+| Sports | `sports.m3u` |
+| Kids | `kids.m3u` |
+| Series | `series.m3u` |
+| News | `news.m3u` |
 | Everything | `all.m3u` |
 
 Playlist URL: `https://attit11.github.io/iptv-playlists/<file>`, e.g. https://attit11.github.io/iptv-playlists/nepali.m3u
@@ -31,8 +35,7 @@ Change `playlists.config.json`:
 - `categories`: iptv-org categories (`kids`, `sports`, `news`, …)
 - `channels`: exact iptv-org channel ids (find them at https://iptv-org.github.io)
 - `extra`: your own streams as `{ "name": "...", "url": "...", "logo": "..." }`. Add only streams you are licensed to watch.
-
-Streams served from bare IP addresses or dynamic-DNS hosts are skipped. These are usually unofficial re-broadcasts and break often.
+- `excludeNsfw`: `true` leaves adult channels out of that playlist
 
 ## Build locally
 ```
