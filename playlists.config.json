@@ -1,5 +1,5 @@
 {
-  "_help": "Each playlist selects streams from the iptv-org database. 'languages' uses ISO 639-3 codes (nep, hin, eng). 'categories' uses iptv-org category ids. 'channels' is an explicit list of iptv-org channel ids. 'trustedHostsOnly': true skips streams on bare IP addresses or dynamic-DNS hosts (usually unofficial re-broadcasts). 'excludeNsfw': true drops adult channels from that playlist. 'extra' lets you add your own stream URLs (only ones you are licensed to use). 'addChannels' adds specific iptv-org channel ids on top of the filters. 'addTitles' is a case-insensitive pattern that adds streams iptv-org has not linked to any channel, matched by stream title.",
+  "_help": "Each playlist selects streams from the iptv-org database. 'languages' uses ISO 639-3 codes (nep, hin, eng). 'categories' uses iptv-org category ids. 'channels' is an explicit list of iptv-org channel ids. 'trustedHostsOnly': true skips streams on bare IP addresses or dynamic-DNS hosts (usually unofficial re-broadcasts). 'excludeNsfw': true drops adult channels from that playlist. 'extra' lets you add your own stream URLs (only ones you are licensed to use). 'addChannels' adds specific iptv-org channel ids on top of the filters. 'addTitles' is a case-insensitive pattern that adds streams iptv-org has not linked to any channel, matched by stream title. 'trustedHostsOnly': true skips streams on bare IP addresses, dynamic-DNS hosts or personal proxies (usually unofficial re-broadcasts).",
   "playlists": [
     { "id": "nepali", "name": "Nepali", "group": "Nepali", "languages": ["nep"], "countries": ["NP"] },
     { "id": "hindi-religious", "name": "Hindi Religious", "group": "Hindi Religious", "languages": ["hin"], "categories": ["religious"] },
@@ -8,6 +8,7 @@
     { "id": "english", "name": "English", "group": "English", "languages": ["eng"] },
     { "id": "english-movies", "name": "English Movies", "group": "English Movies", "languages": ["eng"], "categories": ["movies"] },
     {"id": "sports", "name": "Sports", "group": "Sports", "categories": ["sports"]},
+    { "id": "cricket", "name": "Cricket", "group": "Cricket", "trustedHostsOnly": true, "channels": ["CricketGold.au", "DDSports.in", "PTVSports.pk", "TSports.bd", "WillowSports.us"], "extra": [] },
     { "id": "kids", "name": "Kids", "group": "Kids", "categories": ["kids", "animation"], "languages": ["eng", "hin", "nep"], "excludeNsfw": true },
     { "id": "series", "name": "Series", "group": "Series", "categories": ["series"] },
     { "id": "news", "name": "News", "group": "News", "categories": ["news"] }

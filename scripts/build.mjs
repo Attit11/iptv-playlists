@@ -30,6 +30,20 @@ for (const l of logos) {
   if (!logoFor.has(key)) logoFor.set(key, l.url);
 }
 
+// For playlists with trustedHostsOnly: skip streams served from bare IP addresses,
+// dynamic-DNS hosts or personal proxies. These are almost always unofficial
+// re-broadcasts and are also the least reliable.
+const UNTRUSTED_HOST =
+  /(\.|^)(ddns\.net|duckdns\.org|no-ip\.\w+|hopto\.org|zapto\.org|dyndns\.\w+|workers\.dev)$/i;
+function isTrustedHost(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^\[|\]$/g, "");
+    return !isIP(host) && !UNTRUSTED_HOST.test(host);
+  } catch {
+    return false;
+  }
+}
+
 const qualityRank = (q) => parseInt(q ?? "0", 10) || 0;
 
 // Resolve every stream to { channel, feed, stream }. Streams that iptv-org has not
@@ -54,6 +68,7 @@ for (const s of streams) {
 
 function matches(p, { channel, feed, stream }) {
   if (p.excludeNsfw && channel.is_nsfw) return false;
+  if (p.trustedHostsOnly && !isTrustedHost(stream.url)) return false;
   if (channel.unlinked)
     return !!p.addTitles && new RegExp(p.addTitles, "i").test(channel.name);
   if (p.addChannels?.includes(channel.id)) return true;

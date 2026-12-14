@@ -21,6 +21,7 @@ Paste this into any IPTV player (VLC, TiviMate, IPTV Smarters, Kodi…). Every p
 | English | `english.m3u` |
 | English Movies | `english-movies.m3u` |
 | Sports | `sports.m3u` |
+| Cricket | `cricket.m3u` |
 | Kids | `kids.m3u` |
 | Series | `series.m3u` |
 | News | `news.m3u` |
