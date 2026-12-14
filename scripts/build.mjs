@@ -1,6 +1,6 @@
 // Builds M3U playlists from the iptv-org database (https://github.com/iptv-org/api).
 // Usage: node scripts/build.mjs   -> writes dist/*.m3u and dist/index.html
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { isIP } from 'node:net';
 
 const API = 'https://iptv-org.github.io/api';
@@ -105,6 +105,7 @@ function build(p) {
   return items;
 }
 
+await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 const summary = [];
 const all = [];
@@ -159,7 +160,7 @@ const html = `<!DOCTYPE html>
   <ul>
 ${rows}
   </ul>
-  <footer>Streams come from the public <a href="https://github.com/iptv-org/iptv">iptv-org</a> database. Football playlists contain only free official club channels; live league matches are licensed to paid broadcasters.</footer>
+  <footer>Streams come from the public <a href="https://github.com/iptv-org/iptv">iptv-org</a> database. The Football playlist contains only free official club channels; live league matches are licensed to paid broadcasters.</footer>
 </main>
 <script>
   const base = new URL('.', location.href).href;

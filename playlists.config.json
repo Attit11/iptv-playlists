@@ -4,10 +4,7 @@
     { "id": "nepali", "name": "Nepali Channels", "group": "Nepali", "languages": ["nep"], "countries": ["NP"] },
     { "id": "hindi", "name": "Hindi Channels", "group": "Hindi", "languages": ["hin"] },
     { "id": "english", "name": "English Channels", "group": "English", "languages": ["eng"] },
-    { "id": "champions-league", "trustedHostsOnly": true, "name": "Champions League", "group": "Champions League", "channels": [], "extra": [] },
-    { "id": "premier-league", "trustedHostsOnly": true, "name": "Premier League", "group": "Premier League", "channels": ["MUTV.uk"], "extra": [] },
-    { "id": "laliga", "trustedHostsOnly": true, "name": "LaLiga", "group": "LaLiga", "channels": ["RealMadridTV.es", "RealMadridTVEnglish.es", "TOPBarca.pl"], "extra": [] },
-    { "id": "bundesliga", "trustedHostsOnly": true, "name": "Bundesliga", "group": "Bundesliga", "channels": [], "extra": [] },
+    { "id": "football", "name": "Football", "group": "Football", "trustedHostsOnly": true, "channels": ["MUTV.uk", "RealMadridTV.es", "RealMadridTVEnglish.es", "TOPBarca.pl"], "extra": [] },
     { "id": "kids", "name": "Kids Channels", "group": "Kids", "categories": ["kids", "animation"], "languages": ["eng", "hin", "nep"], "excludeNsfw": true }
   ]
 }
