@@ -32,11 +32,19 @@ for (const l of logos) {
 
 const qualityRank = (q) => parseInt(q ?? "0", 10) || 0;
 
-// Resolve every stream to { channel, feed, stream }.
+// Resolve every stream to { channel, feed, stream }. Streams that iptv-org has not
+// linked to a channel get a stand-in channel named after the stream title; they are
+// only used by playlists that opt in with "addTitles".
 const entries = [];
 for (const s of streams) {
-  const channel = channelById.get(s.channel);
-  if (!channel) continue;
+  const channel = channelById.get(s.channel) ?? {
+    id: "",
+    name: s.title,
+    categories: [],
+    country: null,
+    is_nsfw: false,
+    unlinked: true,
+  };
   const feed =
     (s.feed && feedByKey.get(`${s.channel}@${s.feed}`)) ||
     mainFeed.get(s.channel) ||
@@ -46,6 +54,9 @@ for (const s of streams) {
 
 function matches(p, { channel, feed, stream }) {
   if (p.excludeNsfw && channel.is_nsfw) return false;
+  if (channel.unlinked)
+    return !!p.addTitles && new RegExp(p.addTitles, "i").test(channel.name);
+  if (p.addChannels?.includes(channel.id)) return true;
   if (p.channels) return p.channels.includes(channel.id);
   const langs = feed?.languages ?? [];
   const byLang = p.languages?.some((l) => langs.includes(l));
@@ -76,13 +87,25 @@ function build(p) {
   const best = new Map();
   for (const e of entries) {
     if (!matches(p, e)) continue;
-    const key = `${e.channel.id}@${e.feed?.id ?? ""}`;
+    const key = e.channel.unlinked
+      ? `title:${e.channel.name.toLowerCase()}`
+      : `${e.channel.id}@${e.feed?.id ?? ""}`;
     const prev = best.get(key);
     if (
       !prev ||
       qualityRank(e.stream.quality) > qualityRank(prev.stream.quality)
     )
       best.set(key, e);
+  }
+  // Drop unlinked streams whose title duplicates a channel already in the playlist.
+  const linkedNames = new Set(
+    [...best.values()]
+      .filter((e) => !e.channel.unlinked)
+      .map((e) => e.channel.name.toLowerCase()),
+  );
+  for (const [key, e] of best) {
+    if (e.channel.unlinked && linkedNames.has(e.channel.name.toLowerCase()))
+      best.delete(key);
   }
   const items = [...best.values()].map(({ channel, feed, stream }) => {
     const feedName =

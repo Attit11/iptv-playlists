@@ -36,6 +36,8 @@ Change `playlists.config.json`:
 - `channels`: exact iptv-org channel ids (find them at https://iptv-org.github.io)
 - `extra`: your own streams as `{ "name": "...", "url": "...", "logo": "..." }`. Add only streams you are licensed to watch.
 - `excludeNsfw`: `true` leaves adult channels out of that playlist
+- `addChannels`: extra iptv-org channel ids to include on top of the filters
+- `addTitles`: a case-insensitive pattern (e.g. `bollywood|hindi`) that adds streams iptv-org hasn't linked to a channel, matched by title
 
 ## Build locally
 ```
