@@ -1,5 +1,5 @@
 {
-  "_help": "Each playlist selects streams from the iptv-org database. 'languages' uses ISO 639-3 codes (nep, hin, eng). 'categories' uses iptv-org category ids. 'channels' is an explicit list of iptv-org channel ids. 'extra' lets you add your own stream URLs (only ones you are licensed to use).",
+  "_help": "Each playlist selects streams from the iptv-org database. 'languages' uses ISO 639-3 codes (nep, hin, eng). 'categories' uses iptv-org category ids. 'channels' is an explicit list of iptv-org channel ids. 'excludeNsfw': true drops adult channels from that playlist. 'extra' lets you add your own stream URLs (only ones you are licensed to use).",
   "playlists": [
     { "id": "nepali", "name": "Nepali Channels", "group": "Nepali", "languages": ["nep"], "countries": ["NP"] },
     { "id": "hindi", "name": "Hindi Channels", "group": "Hindi", "languages": ["hin"] },
@@ -8,6 +8,6 @@
     { "id": "premier-league", "name": "Premier League", "group": "Premier League", "channels": ["MUTV.uk"], "extra": [] },
     { "id": "laliga", "name": "LaLiga", "group": "LaLiga", "channels": ["RealMadridTV.es", "RealMadridTVEnglish.es", "TOPBarca.pl"], "extra": [] },
     { "id": "bundesliga", "name": "Bundesliga", "group": "Bundesliga", "channels": [], "extra": [] },
-    { "id": "kids", "name": "Kids Channels", "group": "Kids", "categories": ["kids", "animation"], "languages": ["eng", "hin", "nep"] }
+    { "id": "kids", "name": "Kids Channels", "group": "Kids", "categories": ["kids", "animation"], "languages": ["eng", "hin", "nep"], "excludeNsfw": true }
   ]
 }

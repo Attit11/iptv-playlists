@@ -40,17 +40,18 @@ function isTrustedHost(url) {
 
 const qualityRank = (q) => parseInt(q ?? '0', 10) || 0;
 
-// Resolve every stream to { channel, feed, stream }, dropping closed/NSFW/untrusted ones.
+// Resolve every stream to { channel, feed, stream }, dropping untrusted hosts.
 const entries = [];
 for (const s of streams) {
   const channel = channelById.get(s.channel);
-  if (!channel || channel.is_nsfw || channel.closed) continue;
+  if (!channel) continue;
   if (!isTrustedHost(s.url)) continue;
   const feed = (s.feed && feedByKey.get(`${s.channel}@${s.feed}`)) || mainFeed.get(s.channel) || null;
   entries.push({ channel, feed, stream: s });
 }
 
 function matches(p, { channel, feed }) {
+  if (p.excludeNsfw && channel.is_nsfw) return false;
   if (p.channels) return p.channels.includes(channel.id);
   const langs = feed?.languages ?? [];
   const byLang = p.languages?.some((l) => langs.includes(l));
