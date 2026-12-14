@@ -68,10 +68,6 @@ for (const s of streams) {
 
 function matches(p, { channel, feed, stream }) {
   if (p.excludeNsfw && channel.is_nsfw) return false;
-  if (p.trustedHostsOnly && !isTrustedHost(stream.url)) return false;
-  if (channel.unlinked)
-    return !!p.addTitles && new RegExp(p.addTitles, "i").test(channel.name);
-  if (p.addChannels?.includes(channel.id)) return true;
   if (p.channels) return p.channels.includes(channel.id);
   const langs = feed?.languages ?? [];
   const byLang = p.languages?.some((l) => langs.includes(l));
