@@ -2,7 +2,17 @@
 
 Custom M3U playlists built from the [iptv-org](https://github.com/iptv-org/iptv) database and hosted on GitHub Pages. They are rebuilt every day at 12:00 AM EST (05:00 UTC).
 
-| Playlist | File |
+## All channels in one link
+
+```
+https://attit11.github.io/iptv-playlists/all.m3u
+```
+
+Paste this into any IPTV player (VLC, TiviMate, IPTV Smarters, Kodi…). Every playlist below shows up inside it as its own group. To browse and copy individual playlist links, open **https://attit11.github.io/iptv-playlists/**.
+
+## Individual playlists
+
+| Playlist | File | | File |
 |---|---|
 | Nepali Channels | `nepali.m3u` |
 | Hindi Channels | `hindi.m3u` |
@@ -11,7 +21,7 @@ Custom M3U playlists built from the [iptv-org](https://github.com/iptv-org/iptv)
 | One playlist per iptv-org category (Sports, Movies, Music, News, …) | `<category>.m3u` |
 | Everything | `all.m3u` |
 
-Playlist URL: `https://<your-github-username>.github.io/<repo-name>/<file>`
+Playlist URL: `https://attit11.github.io/iptv-playlists/<file>`, e.g. https://attit11.github.io/iptv-playlists/nepali.m3u
 
 ## Edit the playlists
 Change `playlists.config.json`:
