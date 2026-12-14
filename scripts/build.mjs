@@ -26,7 +26,7 @@ for (const l of logos) {
   if (!logoFor.has(key)) logoFor.set(key, l.url);
 }
 
-// Skip streams served from bare IP addresses or dynamic-DNS hosts: these are
+// With trustedHostsOnly, skip streams served from bare IP addresses or dynamic-DNS hosts: these are
 // almost always unofficial re-broadcasts and are also the least reliable.
 const DYNAMIC_DNS = /(\.|^)(ddns\.net|duckdns\.org|no-ip\.\w+|hopto\.org|zapto\.org|dyndns\.\w+)$/i;
 function isTrustedHost(url) {
@@ -40,18 +40,18 @@ function isTrustedHost(url) {
 
 const qualityRank = (q) => parseInt(q ?? '0', 10) || 0;
 
-// Resolve every stream to { channel, feed, stream }, dropping untrusted hosts.
+// Resolve every stream to { channel, feed, stream }.
 const entries = [];
 for (const s of streams) {
   const channel = channelById.get(s.channel);
   if (!channel) continue;
-  if (!isTrustedHost(s.url)) continue;
   const feed = (s.feed && feedByKey.get(`${s.channel}@${s.feed}`)) || mainFeed.get(s.channel) || null;
   entries.push({ channel, feed, stream: s });
 }
 
-function matches(p, { channel, feed }) {
+function matches(p, { channel, feed, stream }) {
   if (p.excludeNsfw && channel.is_nsfw) return false;
+  if (p.trustedHostsOnly && !isTrustedHost(stream.url)) return false;
   if (p.channels) return p.channels.includes(channel.id);
   const langs = feed?.languages ?? [];
   const byLang = p.languages?.some((l) => langs.includes(l));
