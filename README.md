@@ -16,6 +16,7 @@ Paste this into any IPTV player (VLC, TiviMate, IPTV Smarters, Kodi…). Every p
 |---|---|
 | Nepali Channels | `nepali.m3u` |
 | Hindi Channels | `hindi.m3u` |
+| Hindi Movies | `hindi-movies.m3u` |
 | English Channels | `english.m3u` |
 | Kids Channels | `kids.m3u` |
 | One playlist per iptv-org category (Sports, Movies, Music, News, …) | `<category>.m3u` |

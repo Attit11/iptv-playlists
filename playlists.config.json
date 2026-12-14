@@ -3,6 +3,7 @@
   "playlists": [
     { "id": "nepali", "name": "Nepali Channels", "group": "Nepali", "languages": ["nep"], "countries": ["NP"] },
     { "id": "hindi", "name": "Hindi Channels", "group": "Hindi", "languages": ["hin"] },
+    { "id": "hindi-movies", "name": "Hindi Movies", "group": "Hindi Movies", "languages": ["hin"], "categories": ["movies"], "excludeNsfw": true },
     { "id": "english", "name": "English Channels", "group": "English", "languages": ["eng"] },
     { "id": "kids", "name": "Kids Channels", "group": "Kids", "categories": ["kids", "animation"], "languages": ["eng", "hin", "nep"], "excludeNsfw": true },
     {"id": "animation", "name": "Animation", "group": "Animation", "categories": ["animation"], "excludeNsfw": true},
