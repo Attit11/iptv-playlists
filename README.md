@@ -7,8 +7,8 @@ Custom M3U playlists built from the [iptv-org](https://github.com/iptv-org/iptv)
 | Nepali Channels | `nepali.m3u` |
 | Hindi Channels | `hindi.m3u` |
 | English Channels | `english.m3u` |
-| Football (Champions League, Premier League, LaLiga, Bundesliga) | `football.m3u` |
 | Kids Channels | `kids.m3u` |
+| One playlist per iptv-org category (Sports, Movies, Music, News, …) | `<category>.m3u` |
 | Everything | `all.m3u` |
 
 Playlist URL: `https://<your-github-username>.github.io/<repo-name>/<file>`

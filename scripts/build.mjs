@@ -160,7 +160,7 @@ const html = `<!DOCTYPE html>
   <ul>
 ${rows}
   </ul>
-  <footer>Streams come from the public <a href="https://github.com/iptv-org/iptv">iptv-org</a> database. The Football playlist contains only free official club channels; live league matches are licensed to paid broadcasters.</footer>
+  <footer>Streams come from the public <a href="https://github.com/iptv-org/iptv">iptv-org</a> database. Live matches of the major football leagues are licensed to paid broadcasters and are not included.</footer>
 </main>
 <script>
   const base = new URL('.', location.href).href;
