@@ -1,11 +1,13 @@
 // Builds M3U playlists from the iptv-org database (https://github.com/iptv-org/api).
 // Usage: node scripts/build.mjs   -> writes dist/*.m3u and dist/index.html
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { isIP } from 'node:net';
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { isIP } from "node:net";
 
-const API = 'https://iptv-org.github.io/api';
-const OUT = new URL('../dist/', import.meta.url);
-const config = JSON.parse(await readFile(new URL('../playlists.config.json', import.meta.url), 'utf8'));
+const API = "https://iptv-org.github.io/api";
+const OUT = new URL("../dist/", import.meta.url);
+const config = JSON.parse(
+  await readFile(new URL("../playlists.config.json", import.meta.url), "utf8"),
+);
 
 async function load(name) {
   const res = await fetch(`${API}/${name}.json`);
@@ -14,66 +16,59 @@ async function load(name) {
 }
 
 const [channels, feeds, streams, logos] = await Promise.all(
-  ['channels', 'feeds', 'streams', 'logos'].map(load)
+  ["channels", "feeds", "streams", "logos"].map(load),
 );
 
 const channelById = new Map(channels.map((c) => [c.id, c]));
 const feedByKey = new Map(feeds.map((f) => [`${f.channel}@${f.id}`, f]));
-const mainFeed = new Map(feeds.filter((f) => f.is_main).map((f) => [f.channel, f]));
+const mainFeed = new Map(
+  feeds.filter((f) => f.is_main).map((f) => [f.channel, f]),
+);
 const logoFor = new Map();
 for (const l of logos) {
   const key = l.feed ? `${l.channel}@${l.feed}` : l.channel;
   if (!logoFor.has(key)) logoFor.set(key, l.url);
 }
 
-// With trustedHostsOnly, skip streams served from bare IP addresses or dynamic-DNS hosts: these are
-// almost always unofficial re-broadcasts and are also the least reliable.
-const DYNAMIC_DNS = /(\.|^)(ddns\.net|duckdns\.org|no-ip\.\w+|hopto\.org|zapto\.org|dyndns\.\w+)$/i;
-function isTrustedHost(url) {
-  try {
-    const host = new URL(url).hostname.replace(/^\[|\]$/g, '');
-    return !isIP(host) && !DYNAMIC_DNS.test(host);
-  } catch {
-    return false;
-  }
-}
-
-const qualityRank = (q) => parseInt(q ?? '0', 10) || 0;
+const qualityRank = (q) => parseInt(q ?? "0", 10) || 0;
 
 // Resolve every stream to { channel, feed, stream }.
 const entries = [];
 for (const s of streams) {
   const channel = channelById.get(s.channel);
   if (!channel) continue;
-  const feed = (s.feed && feedByKey.get(`${s.channel}@${s.feed}`)) || mainFeed.get(s.channel) || null;
+  const feed =
+    (s.feed && feedByKey.get(`${s.channel}@${s.feed}`)) ||
+    mainFeed.get(s.channel) ||
+    null;
   entries.push({ channel, feed, stream: s });
 }
 
 function matches(p, { channel, feed, stream }) {
   if (p.excludeNsfw && channel.is_nsfw) return false;
-  if (p.trustedHostsOnly && !isTrustedHost(stream.url)) return false;
   if (p.channels) return p.channels.includes(channel.id);
   const langs = feed?.languages ?? [];
   const byLang = p.languages?.some((l) => langs.includes(l));
   const byCountry = p.countries?.includes(channel.country);
   if ((p.languages || p.countries) && !byLang && !byCountry) return false;
-  if (p.categories && !p.categories.some((c) => channel.categories.includes(c))) return false;
+  if (p.categories && !p.categories.some((c) => channel.categories.includes(c)))
+    return false;
   return true;
 }
 
-const attr = (v) => String(v ?? '').replace(/"/g, "'");
+const attr = (v) => String(v ?? "").replace(/"/g, "'");
 
 function toM3U(items) {
-  const lines = ['#EXTM3U'];
+  const lines = ["#EXTM3U"];
   for (const it of items) {
     lines.push(
-      `#EXTINF:-1 tvg-id="${attr(it.tvgId)}" tvg-logo="${attr(it.logo)}" group-title="${attr(it.group)}",${it.title}`
+      `#EXTINF:-1 tvg-id="${attr(it.tvgId)}" tvg-logo="${attr(it.logo)}" group-title="${attr(it.group)}",${it.title}`,
     );
     if (it.referrer) lines.push(`#EXTVLCOPT:http-referrer=${it.referrer}`);
     if (it.userAgent) lines.push(`#EXTVLCOPT:http-user-agent=${it.userAgent}`);
     lines.push(it.url);
   }
-  return lines.join('\n') + '\n';
+  return lines.join("\n") + "\n";
 }
 
 function build(p) {
@@ -81,25 +76,41 @@ function build(p) {
   const best = new Map();
   for (const e of entries) {
     if (!matches(p, e)) continue;
-    const key = `${e.channel.id}@${e.feed?.id ?? ''}`;
+    const key = `${e.channel.id}@${e.feed?.id ?? ""}`;
     const prev = best.get(key);
-    if (!prev || qualityRank(e.stream.quality) > qualityRank(prev.stream.quality)) best.set(key, e);
+    if (
+      !prev ||
+      qualityRank(e.stream.quality) > qualityRank(prev.stream.quality)
+    )
+      best.set(key, e);
   }
   const items = [...best.values()].map(({ channel, feed, stream }) => {
-    const feedName = feed && !feed.is_main && !channel.name.endsWith(feed.name) ? ` ${feed.name}` : '';
+    const feedName =
+      feed && !feed.is_main && !channel.name.endsWith(feed.name)
+        ? ` ${feed.name}`
+        : "";
     const tags = [stream.quality, ...(stream.labels ?? [])].filter(Boolean);
     return {
       tvgId: feed ? `${channel.id}@${feed.id}` : channel.id,
-      logo: logoFor.get(`${channel.id}@${feed?.id}`) ?? logoFor.get(channel.id) ?? '',
+      logo:
+        logoFor.get(`${channel.id}@${feed?.id}`) ??
+        logoFor.get(channel.id) ??
+        "",
       group: p.group,
-      title: `${channel.name}${feedName}${tags.length ? ` (${tags.join(', ')})` : ''}`,
+      title: `${channel.name}${feedName}${tags.length ? ` (${tags.join(", ")})` : ""}`,
       url: stream.url,
       referrer: stream.referrer,
       userAgent: stream.user_agent,
     };
   });
   for (const x of p.extra ?? []) {
-    items.push({ tvgId: '', logo: x.logo ?? '', group: p.group, title: x.name, url: x.url });
+    items.push({
+      tvgId: "",
+      logo: x.logo ?? "",
+      group: p.group,
+      title: x.name,
+      url: x.url,
+    });
   }
   items.sort((a, b) => a.title.localeCompare(b.title));
   return items;
@@ -116,18 +127,25 @@ for (const p of config.playlists) {
   summary.push({ ...p, count: items.length });
   console.log(`${p.name.padEnd(20)} ${items.length} channels`);
 }
-await writeFile(new URL('all.m3u', OUT), toM3U(all));
-console.log(`${'All (combined)'.padEnd(20)} ${all.length} channels`);
+await writeFile(new URL("all.m3u", OUT), toM3U(all));
+console.log(`${"All (combined)".padEnd(20)} ${all.length} channels`);
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const rows = [{ id: 'all', name: 'All playlists combined', count: all.length }, ...summary]
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+  );
+const rows = [
+  { id: "all", name: "All playlists combined", count: all.length },
+  ...summary,
+]
   .map(
     (p) => `<li>
-  <div><strong>${esc(p.name)}</strong><span class="count">${p.count} channel${p.count === 1 ? '' : 's'}</span></div>
+  <div><strong>${esc(p.name)}</strong><span class="count">${p.count} channel${p.count === 1 ? "" : "s"}</span></div>
   <div class="url"><code data-file="${p.id}.m3u"></code><button type="button">Copy</button></div>
-</li>`
+</li>`,
   )
-  .join('\n');
+  .join("\n");
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -176,4 +194,4 @@ ${rows}
 </body>
 </html>
 `;
-await writeFile(new URL('index.html', OUT), html);
+await writeFile(new URL("index.html", OUT), html);

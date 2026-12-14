@@ -30,7 +30,7 @@
     {"id": "science", "name": "Science", "group": "Science", "categories": ["science"], "excludeNsfw": true},
     {"id": "series", "name": "Series", "group": "Series", "categories": ["series"], "excludeNsfw": true},
     {"id": "shop", "name": "Shop", "group": "Shop", "categories": ["shop"], "excludeNsfw": true},
-    {"id": "sports", "name": "Sports", "group": "Sports", "categories": ["sports"], "excludeNsfw": true, "trustedHostsOnly": true},
+    {"id": "sports", "name": "Sports", "group": "Sports", "categories": ["sports"], "excludeNsfw": true},
     {"id": "travel", "name": "Travel", "group": "Travel", "categories": ["travel"], "excludeNsfw": true},
     {"id": "weather", "name": "Weather", "group": "Weather", "categories": ["weather"], "excludeNsfw": true}
   ]
